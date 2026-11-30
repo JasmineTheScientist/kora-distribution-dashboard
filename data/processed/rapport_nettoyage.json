@@ -1,0 +1,72 @@
+{
+  "lignes_brutes": 40109,
+  "lignes_finales": 39319,
+  "etapes": [
+    {
+      "nom": "Doublons exacts",
+      "lignes_touchees": 476,
+      "decision": "Supprimés",
+      "justification": "Lignes strictement identiques, issues d'un double export."
+    },
+    {
+      "nom": "Lignes de test",
+      "lignes_touchees": 12,
+      "decision": "Supprimées",
+      "justification": "Saisies de test (client « TEST », produit « Produit test »), pas de vraies ventes."
+    },
+    {
+      "nom": "Formats de date hétérogènes",
+      "lignes_touchees": 7729,
+      "decision": "Convertis",
+      "justification": "Trois formats coexistent (ISO, JJ/MM/AAAA, AAAA/MM/JJ). Le format JJ/MM est lu explicitement pour éviter l'inversion jour/mois."
+    },
+    {
+      "nom": "Dates invalides ou futures",
+      "lignes_touchees": 8,
+      "decision": "Supprimées",
+      "justification": "Dates postérieures à l'extraction (31/10/2026) : faute de saisie d'année impossible à corriger avec certitude."
+    },
+    {
+      "nom": "Prix au format texte",
+      "lignes_touchees": 2822,
+      "decision": "Convertis",
+      "justification": "Séparateurs de milliers et suffixe « FCFA » retirés."
+    },
+    {
+      "nom": "Libellés de canal",
+      "lignes_touchees": 1980,
+      "decision": "Harmonisés",
+      "justification": "« Web », « Online », « Magasin », « Gros »… ramenés à 3 canaux."
+    },
+    {
+      "nom": "Orthographe des villes",
+      "lignes_touchees": 3101,
+      "decision": "Harmonisée",
+      "justification": "Casse, espaces et fautes (« Cotonu », « Calavi »…) corrigés."
+    },
+    {
+      "nom": "Ville manquante",
+      "lignes_touchees": 792,
+      "decision": "Imputée",
+      "justification": "Remplacée par la ville la plus fréquente du même client (0 ligne(s) restée(s) « Inconnue »)."
+    },
+    {
+      "nom": "Quantité manquante",
+      "lignes_touchees": 158,
+      "decision": "Supprimées",
+      "justification": "Sans quantité, le chiffre d'affaires de la ligne est incalculable ; aucune base fiable pour imputer."
+    },
+    {
+      "nom": "Quantité négative ou nulle",
+      "lignes_touchees": 78,
+      "decision": "Supprimées",
+      "justification": "Les retours sont déjà portés par le statut « Retournée » ; une quantité négative sur une commande livrée est une erreur de saisie."
+    },
+    {
+      "nom": "Quantités aberrantes",
+      "lignes_touchees": 58,
+      "decision": "Supprimées",
+      "justification": "Quantité > 10× la médiane du produit sur ce canal et au-delà de Q3 + 3·IQR : faute de frappe probable (zéros en trop)."
+    }
+  ]
+}

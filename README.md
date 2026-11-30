@@ -10,7 +10,7 @@ brut, indicateurs clés et prévision simple du chiffre d'affaires.
 > qui soient à la fois détaillées, récentes et librement réutilisables. J'ai préféré une
 > simulation transparente à un jeu « réel » dont je ne pourrais pas garantir l'origine.
 
-**Démo en ligne :** _à compléter après déploiement sur Streamlit Cloud_
+**Démo en ligne :** https://kora-distribution.streamlit.app
 
 Le mode sombre peut être activé depuis la barre latérale du tableau de bord.
 
@@ -38,7 +38,7 @@ Le tableau de bord répond aux deux.
 | Catégories à la traîne | Entretien (+4 %), Hygiène & beauté (+10 %) |
 | Prévision nov. 2026 → janv. 2027 | ≈ 74 M FCFA, dont **≈ 34 M en décembre** |
 
-Pour être honnête : ces tendances ont été **injectées par le générateur** (dépôt de Parakou,
+Ces tendances ont été **injectées par le générateur** (dépôt de Parakou,
 essor du canal en ligne, pic de décembre). Que le tableau de bord les retrouve après nettoyage
 montre que la chaîne fonctionne de bout en bout. Ce n'est pas une découverte.
 
@@ -122,7 +122,7 @@ les 3 mois suivants avec les seules données disponibles à ce moment-là, et on
 
 | Modèle | MAPE (erreur moyenne) | Biais |
 |---|---:|---:|
-| **Naïf saisonnier + tendance** ✅ | **6,8 %** | +2,2 % |
+| **Naïf saisonnier + tendance**  | **6,8 %** | +2,2 % |
 | Holt-Winters | 8,6 % | −5,5 % |
 | Naïf saisonnier | 16,8 % | −16,8 % |
 
